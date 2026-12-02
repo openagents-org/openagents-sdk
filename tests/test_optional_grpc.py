@@ -9,7 +9,7 @@ from pathlib import Path
 
 def test_http_transport_import_does_not_require_grpcio():
     """A base install can import HTTP transport without grpcio installed."""
-    sdk_src = Path(__file__).parents[1] / "sdk" / "src"
+    sdk_src = Path(__file__).parents[1] / "src"
     script = textwrap.dedent(
         """
         import importlib.abc
