@@ -115,3 +115,17 @@ class TestSearchAutom:
         with patch("openagents.tools.autom_search.requests.get", return_value=_response({"organic_results": []})):
             result = search_autom("nothing here")
         assert result == "No results found for: nothing here"
+
+
+def test_num_results_as_string_and_no_redirects(api_key):
+    with patch("openagents.tools.autom_search.requests.get", return_value=_response(SEARCH_RESPONSE)) as get:
+        result = search_autom("openagents", num_results="1")
+    assert get.call_args.kwargs["allow_redirects"] is False
+    assert "1. OpenAgents" in result
+    assert "2. " not in result
+
+
+def test_num_results_not_a_number_falls_back(api_key):
+    with patch("openagents.tools.autom_search.requests.get", return_value=_response(SEARCH_RESPONSE)):
+        result = search_autom("openagents", num_results="lots")
+    assert "2. OpenAgents on GitHub" in result

@@ -57,6 +57,10 @@ def search_autom(
     if engine not in ENDPOINTS:
         return f"Autom search error: engine must be one of: {', '.join(ENDPOINTS)}"
     try:
+        count = max(1, min(int(num_results), 10))
+    except (TypeError, ValueError):
+        count = 5
+    try:
         api_key = _get_api_key()
     except ValueError as e:
         return str(e)
@@ -75,6 +79,8 @@ def search_autom(
             headers={"x-api-key": api_key, "Accept": "application/json", "User-Agent": "openagents"},
             params=params,
             timeout=TIMEOUT_SECONDS,
+            # Don't forward the x-api-key header to another host on a redirect.
+            allow_redirects=False,
         )
         data = response.json()
     except Exception as e:
@@ -95,7 +101,7 @@ def search_autom(
         (item.get("title"), item.get("link"), item.get("snippet"), item.get("date"))
         for item in data.get("organic_results") or []
         if isinstance(item, dict) and item.get("link")
-    ][: min(max(num_results, 1), 10)]
+    ][:count]
     if not entries:
         return f"No results found for: {query}"
 
