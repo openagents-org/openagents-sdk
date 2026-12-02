@@ -94,6 +94,10 @@ class TestRuncrateProvider:
         assert create.await_args.kwargs["model"] == "moonshotai/Kimi-K2.6"
 
 
+@pytest.mark.skipif(
+    not (REPO_ROOT / "cloud_providers" / "runcrate.json").exists(),
+    reason="cloud_providers/ catalog lives in the openagents monorepo, not this repo",
+)
 class TestRuncrateCatalog:
     """The repo-root /cloud_providers entry that feeds the workspace picker."""
 

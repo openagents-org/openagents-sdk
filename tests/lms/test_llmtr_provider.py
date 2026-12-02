@@ -94,6 +94,10 @@ class TestLlmtrProvider:
         assert create.await_args.kwargs["model"] == "qwen/qwen3.8-max"
 
 
+@pytest.mark.skipif(
+    not (REPO_ROOT / "cloud_providers" / "llmtr.json").exists(),
+    reason="cloud_providers/ catalog lives in the openagents monorepo, not this repo",
+)
 class TestLlmtrCatalog:
     """The repo-root /cloud_providers entry that feeds the workspace picker."""
 
