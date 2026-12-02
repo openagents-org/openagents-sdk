@@ -5,6 +5,11 @@ Searches the web with Keenable (https://docs.keenable.ai). Works without an
 API key through the keyless public endpoint, which is rate limited per IP
 address. Set KEENABLE_API_KEY to use the keyed endpoint instead.
 
+Data: the query text is sent to Keenable. For keyless requests (and accounts
+on Keenable's default data policy) Keenable logs and stores search queries,
+so don't send secrets or personal data. See
+https://docs.keenable.ai/data-privacy.
+
 Uses the core `requests` dependency, so no extra install is needed.
 """
 
@@ -74,6 +79,9 @@ def search_keenable(query: str, num_results: int = 5) -> str:
         data = response.json()
     except ValueError:
         return "Keenable search error: invalid JSON response"
+
+    if not isinstance(data, dict):
+        return "Keenable search error: unexpected response format"
 
     results = [r for r in (data.get("results") or []) if isinstance(r, dict) and r.get("url")][:count]
     if not results:

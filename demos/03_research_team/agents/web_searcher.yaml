@@ -88,7 +88,7 @@ config:
           - query
 
     - name: "search_keenable"
-      description: "Web search using Keenable. Returns titles, URLs and snippets. Works without an API key (rate limited per IP); KEENABLE_API_KEY is optional."
+      description: "Web search using Keenable. Returns titles, URLs and snippets. Works without an API key (rate limited per IP); KEENABLE_API_KEY is optional. Keyless queries are logged and stored by Keenable, so do not include secrets or personal data."
       implementation: "tools.keenable_search.search_keenable"
       input_schema:
         type: object

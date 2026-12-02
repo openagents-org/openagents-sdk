@@ -82,3 +82,8 @@ class TestSearchKeenable:
         with patch("openagents.tools.keenable_search.requests.post") as post:
             assert search_keenable("  ") == "Keenable search error: query must not be empty"
         post.assert_not_called()
+
+
+def test_non_object_json_response():
+    with patch("openagents.tools.keenable_search.requests.post", return_value=_response(["not", "a", "dict"])):
+        assert search_keenable("x") == "Keenable search error: unexpected response format"
